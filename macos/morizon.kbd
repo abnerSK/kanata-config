@@ -4,12 +4,16 @@
 )
 
 (defsrc
- grv   1    2     3     4    5                 6    7    8    9     0     -               
- tab   q    w     e     r    t                 y    u    i    o     p     bspc 
- caps  a    s     d     f    g     f1    f2    h    j    k    l     ;     ret
- lsft  z    x     c     v    b     f3    f4    n    m    ,    .     /     up
- lctl  [    kp1   kp2   kp3  kp4   kp5   kp6   kp7  kp8  kp9  kp0   ]     rctl  
+ grv    1   2   3    4    5               6      7    8     9   0    -          
+      
+ tab    q   w   e    r    t               y      u    i     o   p    bspc 
+ caps   a   s   d    f    g      f1   f2  h      j    k     l   ;    ret
+ lsft   z   x   c    v    b      f3   f4  n      m    ,     .   /    up
+ lctl   [   kp1 kp2  kp3  kp4    kp5  kp6 kp7    kp8  kp9   kp0 ]    down  
 )
+
+;; kp8: reserved for ferris sweep keyboard as a layer modifier key to access the num row.
+
 
 (defchordsv2
   (l ;)   o     75 first-release  ()
@@ -21,42 +25,47 @@
 )
 
 (deflayer base
- ✗     f11  f12   S-3   S-4  S-5               ✗    ✗    home lctrl end   ✗
- grv   q    @w    f     p    b                 ✗    j    l    u     y     @;@
- @'!   a    @r    @s    @t   g     S-6   S-7   ✗    h    n    e     i     S-'
- ✗     /    x     c     d    v     mlft  S-8   ✗    k    m    z     \     ✗
- ✗     ✗    ✗     ✗     @spc S-;   ✗     ✗     ✗    ✗    @rsft ✗     ✗     ✗
+ ✗      f11 f12 S-3  S-4  S-5             ✗      ✗    home  lctrl end  ✗
+      
+ grv    q   @w  f    p    b               ✗      j    l     u   y    @;@
+ @'!    a   @r  @s   @t   g      S-6  S-7 ✗      h    n     e   i    S-'
+ ✗      /   x   c    d    v      mlft S-8 ✗      k    m     z   \    ✗
+ ✗      ✗   ✗   ✗    @spc S-;    ✗    ✗   ✗      ✗    @rsft ✗   ✗    ✗
 )
 
 (deflayer nomods
- ✗     f11  f12   S-3   S-4  S-5               ✗    ✗    home lctrl end   ✗
- grv   q    w     f     p    b                 ✗    j    l    u     y     ;
- '     a    r     @s    @t   g     S-6   S-7   ✗    h    n    e     i     S-'
- ✗     /    x     c     d    v     mlft  S-8   ✗    k    m    z     \     ✗
- ✗     ✗    ✗     ✗     spc  S-;   ✗     ✗     ✗    ✗    rsft ✗     ✗     ✗
+ ✗      f11 f12 S-3  S-4  S-5             ✗      ✗    home  lctrl end  ✗
+      
+ grv    q   w   f    p    b               ✗      j    l     u   y    ;
+ '      a   r   @s   @t   g      S-6  S-7 ✗      h    n     e   i    S-'
+ ✗      /   x   c    d    v      mlft S-8 ✗      k    m     z   \    ✗
+ ✗      ✗   ✗   ✗    spc  S-;    ✗    ✗   ✗      ✗    rsft  ✗   ✗    ✗
 )
 
 (deflayer Nav
- ✗     ✗    ✗     ✗     ✗    ✗                 ✗    ✗    ✗    ✗     ✗     ✗
- ✗     ✗    M-w   @FnE  ✗    lrld              ✗    S-.  S-0  ]     S-]   ✗
- ✗     del  ralt  ret   •    ✗     ✗     ✗     ✗    left down up    right ✗
- ✗     _    M-x   _     ✗    ✗     ✗     ✗     ✗    S-,  S-9  [     S-[   ✗
- ✗     ✗    ✗     ✗     ✗    ✗     ✗     ✗     ✗    ✗    ✗    ✗     ✗     ✗
+ ✗      ✗   ✗   ✗    ✗    ✗               ✗      ✗    ✗     ✗   ✗    ✗
+      
+ ✗      ✗   M-w @FnE ✗    lrld            ✗      S-.  S-0   ]   S-]  ✗
+ ✗      del ralt ret  •    ✗      ✗    ✗   ✗      left down  up  right ✗
+ ✗      _   M-x _    ✗    ✗      ✗    ✗   ✗      S-,  S-9   [   S-[  ✗
+ ✗      ✗   ✗   ✗    ✗    ✗      ✗    ✗   ✗      ✗    ✗     ✗   ✗    ✗
 ) 
 (deflayer Numbers
- ✗     ✗    ✗     ✗     ✗    ✗                 ✗    ✗    ✗    ✗     ✗     ✗
- ✗     ✗    S--   ✗     S-=  ✗                 ✗    ✗    1    2     3     ✗
- ✗     ✗    -     •     =    ✗     ✗     ✗     ✗    ✗    4    5     6     ✗
- ✗     ✗    ✗     ✗     _    ✗     ✗     ✗     ✗    ✗    7    8     9     ✗
- ✗     ✗    ✗     ✗     spc  ✗     ✗     ✗     ✗    ✗    0    ✗     ✗     ✗
+ ✗      ✗   ✗   ✗    ✗    ✗               ✗      ✗    ✗     ✗   ✗    ✗
+      
+ ✗      ✗   S-- ✗    S-=  ✗               ✗      ✗    1     2   3    ✗
+ ✗      ✗   -   •    =    ✗      ✗    ✗   ✗      ✗    4     5   6    ✗
+ ✗      ✗   ✗   ✗    _    ✗      ✗    ✗   ✗      ✗    7     8   9    ✗
+ ✗      ✗   ✗   ✗    spc  ✗      ✗    ✗   ✗      ✗    0     ✗   ✗    ✗
 )
 
 (deflayer Fnextra
- ✗     ✗    ✗     ✗     ✗    ✗                 ✗    ✗    ✗    ✗     ✗     ✗
- ✗     ✗    _     _     _    _                 ✗    _    f21  f22   f23   _
- ✗     ✗    _     _     _    _     ✗     ✗     ✗    _    f14  f15   f16   _
- ✗     ✗    _     _     _    _     ✗     ✗     ✗    _    f17  f18   f19   ✗
- ✗     ✗    ✗     ✗     ✗    ✗     ✗     ✗     ✗    ✗    f20  ✗     ✗     ✗
+ ✗      ✗   ✗   ✗    ✗    ✗               ✗      ✗    ✗     ✗   ✗    ✗
+      
+ ✗      ✗   _   _    _    _               ✗      _    f21   f22 f23  _
+ ✗      ✗   _   _    _    _      ✗    ✗   ✗      _    f14   f15 f16  _
+ ✗      ✗   _   _    _    _      ✗    ✗   ✗      _    f17   f18 f19  ✗
+ ✗      ✗   ✗   ✗    ✗    ✗      ✗    ✗   ✗      ✗    f20   ✗   ✗    ✗
 )
 
 (defvar
