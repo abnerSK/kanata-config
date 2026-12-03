@@ -1,0 +1,92 @@
+(defcfg
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+)
+
+(defsrc
+ grv   1    2     3     4    5                 6    7    8    9     0     -               
+ tab   q    w     e     r    t                 y    u    i    o     p     bspc 
+ caps  a    s     d     f    g     f1    f2    h    j    k    l     ;     ret
+ lsft  z    x     c     v    b     f3    f4    n    m    ,    .     /     up
+ lctl  [    kp1   kp2   kp3  kp4   kp5   kp6   kp7  kp8  kp9  kp0   ]     rctl  
+)
+
+(defchordsv2
+  (l ;)   o     75 first-release  ()
+  (f k)   esc   85 first-release  ()
+  (f kp3) tab   85 first-release  ()
+  (k kp9) lsft  85 first-release  ()
+  (f kp9)  .    85 first-release  ()    
+  (k kp3)  ,    85 first-release  ()
+)
+
+(deflayer base
+ ✗     f11  f12   S-3   S-4  S-5               ✗    ✗    home lctrl end   ✗
+ grv   q    @w    f     p    b                 ✗    j    l    u     y     @;@
+ @'!   a    @r    @s    @t   g     S-6   S-7   ✗    h    n    e     i     S-'
+ ✗     /    x     c     d    v     mlft  S-8   ✗    k    m    z     \     ✗
+ ✗     ✗    ✗     ✗     @spc S-;   ✗     ✗     ✗    ✗    @rsft ✗     ✗     ✗
+)
+
+(deflayer nomods
+ ✗     f11  f12   S-3   S-4  S-5               ✗    ✗    home lctrl end   ✗
+ grv   q    w     f     p    b                 ✗    j    l    u     y     ;
+ '     a    r     @s    @t   g     S-6   S-7   ✗    h    n    e     i     S-'
+ ✗     /    x     c     d    v     mlft  S-8   ✗    k    m    z     \     ✗
+ ✗     ✗    ✗     ✗     spc  S-;   ✗     ✗     ✗    ✗    rsft ✗     ✗     ✗
+)
+
+(deflayer Nav
+ ✗     ✗    ✗     ✗     ✗    ✗                 ✗    ✗    ✗    ✗     ✗     ✗
+ ✗     ✗    M-w   @FnE  ✗    lrld              ✗    S-.  S-0  ]     S-]   ✗
+ ✗     del  ralt  ret   •    ✗     ✗     ✗     ✗    left down up    right ✗
+ ✗     _    M-x   _     ✗    ✗     ✗     ✗     ✗    S-,  S-9  [     S-[   ✗
+ ✗     ✗    ✗     ✗     ✗    ✗     ✗     ✗     ✗    ✗    ✗    ✗     ✗     ✗
+) 
+(deflayer Numbers
+ ✗     ✗    ✗     ✗     ✗    ✗                 ✗    ✗    ✗    ✗     ✗     ✗
+ ✗     ✗    S--   ✗     S-=  ✗                 ✗    ✗    1    2     3     ✗
+ ✗     ✗    -     •     =    ✗     ✗     ✗     ✗    ✗    4    5     6     ✗
+ ✗     ✗    ✗     ✗     _    ✗     ✗     ✗     ✗    ✗    7    8     9     ✗
+ ✗     ✗    ✗     ✗     spc  ✗     ✗     ✗     ✗    ✗    0    ✗     ✗     ✗
+)
+
+(deflayer Fnextra
+ ✗     ✗    ✗     ✗     ✗    ✗                 ✗    ✗    ✗    ✗     ✗     ✗
+ ✗     ✗    _     _     _    _                 ✗    _    f21  f22   f23   _
+ ✗     ✗    _     _     _    _     ✗     ✗     ✗    _    f14  f15   f16   _
+ ✗     ✗    _     _     _    _     ✗     ✗     ✗    _    f17  f18   f19   ✗
+ ✗     ✗    ✗     ✗     ✗    ✗     ✗     ✗     ✗    ✗    f20  ✗     ✗     ✗
+)
+
+(defvar
+  tap-time 200
+  hold-time 255
+)
+
+(defvirtualkeys
+  to-base (layer-switch base)
+)
+
+(defalias
+  tap (multi
+    (layer-switch nomods)
+    (on-idle 15 tap-vkey to-base)
+  )
+
+  ;; ======= layers and modifiers =======
+  rsft (tap-hold $tap-time 150 bspc rsft) ;; backspace
+  w (tap-hold-release $tap-time 190 (multi w @tap) lalt)
+  r (tap-hold-release $tap-time 190 (multi r @tap) lmeta) ;; equivalent to ctrl-a/c/v in windows
+  t (tap-hold-release $tap-time 190 (multi t @tap) (layer-while-held Nav) )
+  s (tap-hold-release $tap-time 190 (multi s @tap) (layer-while-held Numbers) )
+  FnE (layer-while-held Fnextra)
+
+  ;;  ======= shortcuts =======
+  spc (fork spc tab (lctrl lalt ralt lalt lmeta)) ;; ctrl-space as ctrl-tab, alt-space as alt-tab， meta-space as meta-tab
+
+  ;; ========= symbols =========
+  '! (fork '  1 (lsft  rsft))
+  ;@ (fork ;  2 (lsft  rsft))
+
+)
